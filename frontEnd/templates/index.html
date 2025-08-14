@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #ff8000;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px black;
+            text-align: center;
+            grid-column: span 2; /* heading full width */
+        }
+        .form-container {
+            background: rgba(0, 0, 0, 0.55); /* हल्का black */
+            padding: 20px;
+            border-radius: 12px;
+            width: 600px; /* wider form */
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.5);
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2-column layout */
+            gap: 12px 16px; /* row-gap col-gap */
+        }
+        label {
+            font-weight: bold;
+            color: #ffcc99;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 6px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background: #f2f2f2;
+            color: black;
+            text-align: center;
+        }
+        input[type="submit"] {
+            background-color: #ff8000;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 8px;
+            grid-column: span 2; /* button full width */
+        }
+        input[type="submit"]:hover {
+            background-color: #ff5500;
+            transform: scale(1.05);
+        }
+        .result {
+            margin-top: 12px;
+            font-size: 18px;
+            background: rgba(255, 128, 0, 0.85);
+            padding: 8px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+            text-align: center;
+            grid-column: span 2; /* result full width */
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form method="POST">
+            <h1>🚗 Used Car Price Prediction</h1>
+
+            <div>
+                <label for="brand">Car Brand</label>
+                <input type="text" id="brand" name="brand" placeholder="Enter Car Brand" value="{{brand}}" required>
+            </div>
+
+            <div>
+                <label for="model_name">Car Model</label>
+                <input type="text" id="model_name" name="model_name" placeholder="Enter Car Model" value="{{model_name}}" required>
+            </div>
+
+            <div>
+                <label for="variant">Car Variant</label>
+                <input type="text" id="variant" name="variant" placeholder="Enter Car Variant" value="{{variant}}" required>
+            </div>
+
+            <div>
+                <label for="manu_year">Manufacture Year</label>
+                <input type="number" id="manu_year" name="manu_year" placeholder="e.g. 2018" min="1950" max="2025" value="{{manu_year}}" required>
+            </div>
+
+            <div>
+                <label for="driven_km">Driven Kilometers</label>
+                <input type="number" id="driven_km" name="driven_km" placeholder="Enter Driven KM" min="1" value="{{driven_km}}" required>
+            </div>
+
+            <div>
+                <label for="fuel">Fuel Type</label>
+                <select id="fuel" name="fuel" value="{{fuel}}" required>
+                    <option value="">Select Fuel</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="owner_type">Owner Type</label>
+                <select id="owner_type" name="owner_type" value="{{owner_type}}" required>
+                    <option value="">Select Owner</option>
+                    <option value="First Owner">First Owner</option>
+                    <option value="Second Owner">Second Owner</option>
+                    <option value="Third Owner">Third Owner</option>
+                    <option value="Fourth Owner">Fourth Owner</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="Enter Location" value="{{location}}" required>
+            </div>
+
+            <input type="submit" value="Predict Price">
+
+            {% if prediction %}
+            <div class="result">Predicted Price: {{ prediction }}</div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
